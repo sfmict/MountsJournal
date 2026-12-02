@@ -227,6 +227,7 @@ ns.familyDB = {
 		["Thunder Lizard"] = 2510,
 		["Turtles"] = 2511,
 		["Lizards"] = 2512,
+		["Stegodons"] = 2513,
 	},
 	["Rodent"] = {
 		["Rabbit"] = 2600,
@@ -554,9 +555,10 @@ ns.familyDBIcons = {
 		["Shardhides"] = 3931155,
 		["Snapdragons"] = 2766226,
 		["Snaplizards"] = 7074028,
+		["Stegodons"] = 8415317,
 		["Thunder Lizard"] = 4008181,
 		["Turtles"] = 132199,
-		["Writhes"] = 7551431,
+		["Writhes"] = 7551432,
 	},
 	["Rodent"] = {
 		[0] = 1450569,
