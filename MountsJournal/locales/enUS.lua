@@ -530,6 +530,7 @@ L["Sporebat"] = "Sporebat" -- NOT USED
 L["Sporegliders"] = "Sporegliders"
 L["Stag"] = "Stag"
 L["Steeds"] = "Steeds"
+L["Stegodons"] = "Stegodons"
 L["Stingrays"] = "Stingrays"
 L["Stone Cats"] = "Stone Cats"
 L["Stone Drakes"] = "Stone Drakes"
