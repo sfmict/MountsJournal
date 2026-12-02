@@ -198,11 +198,7 @@ function journal:init()
 	sMountJournal:SetFrameRef("randomButton", randomButton)
 	sMountJournal:SetFrameRef("useMountsJournalButton", self.useMountsJournalButton)
 	sMountJournal:SetFrameRef("bgFrame", self.bgFrame)
-	if self.CollectionsJournal.TabContainer then -- 12.1.7
-		sMountJournal:SetFrameRef("TabContainer", self.CollectionsJournal.TabContainer)
-	else -- 12.1.5
-		sMountJournal:SetFrameRef("CollectionsJournalTab1", CollectionsJournalTab1)
-	end
+	sMountJournal:SetFrameRef("TabContainer", self.CollectionsJournal.TabContainer)
 	sMountJournal:SetAttribute("useDefaultJournal", mounts.config.useDefaultJournal)
 	sMountJournal:SetAttribute("isShow", true)
 	sMountJournal:SetAttribute("_onshow", [[
@@ -238,19 +234,12 @@ function journal:init()
 			rFrame = "$parent"
 		end
 
-		local tab = self:GetFrameRef("CollectionsJournalTab1")
-		if tab then -- 12.1.5
-			if tab:IsProtected() then
-				local point, _, rPoint, x, y = tab:GetPoint()
-				tab:SetPoint(point, rFrame, rPoint, x, y)
-			end
-		else -- 12.1.7
-			local tabs = self:GetFrameRef("TabContainer")
-			if tabs and tabs:IsProtected() then
-				for i = 1, tabs:GetNumPoints() do
-					local point, _, rPoint, x, y = tabs:GetPoint(i)
-					tabs:SetPoint(point, rFrame, rPoint, x, y)
-				end
+
+		local tabs = self:GetFrameRef("TabContainer")
+		if tabs and tabs:IsProtected() then
+			for i = 1, tabs:GetNumPoints() do
+				local point, _, rPoint, x, y = tabs:GetPoint(i)
+				tabs:SetPoint(point, rFrame, rPoint, x, y)
 			end
 		end
 	]])
@@ -1552,7 +1541,7 @@ end)
 
 function journal:getMinMaxSize()
 	local minWidth, minHeight = self.CollectionsJournal:GetSize()
-	local tabContainer = self.CollectionsJournal.TabContainer or self.CollectionsJournal -- 12.1.7 fix
+	local tabContainer = self.CollectionsJournal.TabContainer
 	local minTabWidth = (tabContainer.Tabs[tabContainer.numTabs]:GetRight() or 0) - self.CollectionsJournal:GetLeft() + self.bgFrame:GetRight() - self.bgFrame.Tabs[#self.bgFrame.Tabs]:GetLeft() + 20
 	local maxWidth = UIParent:GetWidth() - self.bgFrame:GetLeft() - 10
 	local maxHeight = self.bgFrame:GetTop() - CollectionsJournalTab1:GetHeight()
@@ -1697,19 +1686,11 @@ end
 
 function journal:updateCollectionTabs(force)
 	local tabs = self.CollectionsJournal.TabContainer
-	if tabs then -- 12.1.7
-		if tabs:IsProtected() and not force then return end
-		local relativeFrame = self.bgFrame:IsShown() and self.bgFrame or CollectionsJournal
-		for i = 1, tabs:GetNumPoints() do
-			local point, _, rPoint, x, y = tabs:GetPoint(i)
-			tabs:SetPoint(point, relativeFrame, rPoint, x, y)
-		end
-	else -- 12.1.5
-		local tab = CollectionsJournalTab1
-		if tab:IsProtected() and not force then return end
-		local relativeFrame = self.bgFrame:IsShown() and self.bgFrame or CollectionsJournal
-		local point, _, rPoint, x, y = tab:GetPoint()
-		tab:SetPoint(point, relativeFrame, rPoint, x, y)
+	if tabs:IsProtected() and not force then return end
+	local relativeFrame = self.bgFrame:IsShown() and self.bgFrame or CollectionsJournal
+	for i = 1, tabs:GetNumPoints() do
+		local point, _, rPoint, x, y = tabs:GetPoint(i)
+		tabs:SetPoint(point, relativeFrame, rPoint, x, y)
 	end
 end
 
