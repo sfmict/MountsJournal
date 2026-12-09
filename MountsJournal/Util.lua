@@ -481,3 +481,8 @@ function util.doEmote(...)
 	if util.isChatRestricted() then return end
 	C_ChatInfo.PerformEmote(...)
 end
+
+
+function util.escapeString(str)
+	return (str:gsub("['\n\\]", "\\%1"))
+end

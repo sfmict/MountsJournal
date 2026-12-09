@@ -1,4 +1,5 @@
 local _, ns = ...
+local escapeString = ns.util.escapeString
 local type, concat, strconcat, C_Secrets = type, table.concat, string.concat, C_Secrets
 local UnitClass, UnitRace, GetNumSpecializations, GetSpecializationInfo, GetDynamicFlightModeSpellID, Traits_GetConfigInfo = UnitClass, UnitRace, GetNumSpecializations, C_SpecializationInfo.GetSpecializationInfo, C_MountJournal.GetDynamicFlightModeSpellID, C_Traits.GetConfigInfo
 local GetSpellAuraSecrecy, GetSpellCooldownSecrecy = C_Secrets.GetSpellAuraSecrecy, C_Secrets.GetSpellCooldownSecrecy
@@ -138,7 +139,7 @@ conds.mcond = {}
 
 function conds.mcond:getFuncText(value, addKey)
 	addKey("v.SecureCmdOptionParse = SecureCmdOptionParse")
-	return ("v.SecureCmdOptionParse('%s')"):format(value:gsub("['\\]", "\\%1"))
+	return ("v.SecureCmdOptionParse('%s')"):format(escapeString(value))
 end
 
 
@@ -471,7 +472,7 @@ conds.faction = {}
 function conds.faction:getFuncText(value, addKey)
 	local faction = PLAYER_FACTION_GROUP[value]
 	addKey("v.UnitFactionGroup = UnitFactionGroup")
-	return ("(v.UnitFactionGroup('player') == '%s')"):format(faction:gsub("['\\]", "\\%1"))
+	return ("(v.UnitFactionGroup('player') == '%s')"):format(escapeString(faction))
 end
 
 
@@ -498,7 +499,7 @@ conds.zone = {}
 
 function conds.zone:getFuncText(value)
 	value = value:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%1")
-	return ("self:zoneMatch('/%s/')"):format(value:gsub("['\\]", "\\%1"))
+	return ("self:zoneMatch('/%s/')"):format(escapeString(value))
 end
 
 
@@ -520,7 +521,7 @@ conds.mapf = {}
 
 function conds.mapf:getFuncText(value)
 	local flag, profile = (":"):split(value, 2)
-	return ("self:isMapFlagActive('%s', '%s')"):format(flag, profile:gsub("['\\]", "\\%1"))
+	return ("self:isMapFlagActive('%s', '%s')"):format(flag, escapeString(profile))
 end
 
 
@@ -669,7 +670,7 @@ end
 conds.equipi = {}
 
 function conds.equipi:getFuncText(value)
-	return ("self:isItemEquipped('%s')"):format(value:gsub("['\\]", "\\%1"))
+	return ("self:isItemEquipped('%s')"):format(escapeString(value))
 end
 
 
@@ -678,7 +679,7 @@ end
 conds.gstate = {}
 
 function conds.gstate:getFuncText(value)
-	return ("self.state['%s']"):format(value:gsub("['\\]", "\\%1"))
+	return ("self.state['%s']"):format(escapeString(value))
 end
 
 
@@ -687,7 +688,7 @@ end
 conds.snip = {}
 
 function conds.snip:getFuncText(value)
-	return ("self:callSnippet('%s')"):format(value:gsub("['\\]", "\\%1"))
+	return ("self:callSnippet('%s')"):format(escapeString(value))
 end
 
 

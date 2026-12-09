@@ -1,5 +1,6 @@
 local _, ns = ...
 local macroFrame = ns.macroFrame
+local escapeString = ns.util.escapeString
 local actions = {}
 ns.actions = actions
 
@@ -25,7 +26,7 @@ function actions.rmount:getFuncText(value)
 			local profile = self.mounts.profiles['%s']
 			self.mounts:setMountsList(profile)
 			profileLoad = 1
-		]]):format(value:gsub("[\\']", "\\%1"))
+		]]):format(escapeString(value))
 	end
 end
 
@@ -52,7 +53,7 @@ function actions.rmountt:getFuncText(value)
 	elseif profile == "1" then
 		return str.."self.mounts:setMountsList(self.mounts.defProfile)"
 	else
-		return ("%sself.mounts:setMountsList(self.mounts.profiles['%s'])"):format(str, profile:gsub("[\\']", "\\%1"))
+		return ("%sself.mounts:setMountsList(self.mounts.profiles['%s'])"):format(str, escapeString(profile))
 	end
 end
 
@@ -78,7 +79,7 @@ function actions.rmountr:getFuncText(value)
 			local profile = self.mounts.profiles['%s']
 			self.mounts:setMountsList(profile, self.mounts.rarityWeight)
 			profileLoad = 1
-		]]):format(value:gsub("[\\']", "\\%1"))
+		]]):format(escapeString(value))
 	end
 end
 
@@ -105,7 +106,7 @@ function actions.rmounttr:getFuncText(value)
 	elseif profile == "1" then
 		return str.."self.mounts:setMountsList(self.mounts.defProfile, self.mounts.rarityWeight)"
 	else
-		return ("%sself.mounts:setMountsList(self.mounts.profiles['%s'], self.mounts.rarityWeight)"):format(str, profile:gsub("[\\']", "\\%1"))
+		return ("%sself.mounts:setMountsList(self.mounts.profiles['%s'], self.mounts.rarityWeight)"):format(str, escapeString(profile))
 	end
 end
 
@@ -131,7 +132,7 @@ function actions.rmountc:getFuncText(value)
 			local profile = self.mounts.profiles['%s']
 			self.mounts:setMountsList(profile, self.mounts.counterWeight)
 			profileLoad = 1
-		]]):format(value:gsub("[\\']", "\\%1"))
+		]]):format(escapeString(value))
 	end
 end
 
@@ -158,7 +159,7 @@ function actions.rmounttc:getFuncText(value)
 	elseif profile == "1" then
 		return str.."self.mounts:setMountsList(self.mounts.defProfile, self.mounts.counterWeight)"
 	else
-		return ("%sself.mounts:setMountsList(self.mounts.profiles['%s'], self.mounts.counterWeight)"):format(str, profile:gsub("[\\']", "\\%1"))
+		return ("%sself.mounts:setMountsList(self.mounts.profiles['%s'], self.mounts.counterWeight)"):format(str, escapeString(profile))
 	end
 end
 
@@ -274,7 +275,7 @@ end
 actions.macro = {}
 
 function actions.macro:getFuncText(value)
-	return ("return '%s'"):format(value:gsub("['\n\\]", "\\%1"))
+	return ("return '%s'"):format(escapeString(value))
 end
 
 
@@ -284,7 +285,7 @@ actions.pmacro = {}
 actions.pmacro.condText = "not (profileLoad or self.useMount or self.preUseMacro)"
 
 function actions.pmacro:getFuncText(value)
-	return ("self.preUseMacro = '%s'"):format(value:gsub("['\n\\]", "\\%1"))
+	return ("self.preUseMacro = '%s'"):format(escapeString(value))
 end
 
 
@@ -293,7 +294,7 @@ end
 actions.sstate = {}
 
 function actions.sstate:getFuncText(value)
-	return ("self.state['%s'] = true"):format(value:gsub("['\\]", "\\%1"))
+	return ("self.state['%s'] = true"):format(escapeString(value))
 end
 
 
@@ -306,7 +307,7 @@ function actions.snip:getFuncText(value, addKey)
 	return ([[
 		local text = self:callSnippet('%s')
 		return v.type(text) == "string" and text or nil
-	]]):format(value:gsub("['\\]", "\\%1"))
+	]]):format(escapeString(value))
 end
 
 

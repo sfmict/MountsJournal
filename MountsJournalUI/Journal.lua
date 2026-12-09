@@ -2083,7 +2083,6 @@ end
 function journal:defaultInitMountButton(btn, data)
 	local mountID = data.mountID
 	local isMount, creatureName, spellID, icon, active, isUsable, sourceType, isFavorite, isFactionSpecific, faction, isFiltered, isCollected = util.getMountInfo(mountID)
-	local expansion = util.getMountInfoExtra(mountID)
 
 	local needsFanfare, qualityColor
 	if isMount then
@@ -2861,7 +2860,6 @@ function journal:scrollToSelectedMount(index, toEdge)
 		index = self:getMountDataByMountID(self.selectedMountID)
 		if not index then return end
 	end
-
 
 	if toEdge then
 		local scrollOffset = self.scrollBox:GetDerivedScrollOffset()
