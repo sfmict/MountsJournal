@@ -117,10 +117,10 @@ function tags:dragButtonClick(btn, mouseBtn)
 		local spellID = parent.spellID
 		if MacroFrame and MacroFrame:IsShown() then
 			local spellName = ltl:GetSpellFullName(spellID)
-			ChatEdit_InsertLink(spellName)
+			ChatFrameUtil.InsertLink(spellName)
 		else
 			local spellLink = ltl:GetSpellLink(spellID)
-			ChatEdit_InsertLink(spellLink)
+			ChatFrameUtil.InsertLink(spellLink)
 		end
 	elseif parent.spellID then
 		self:dragMount(parent.spellID)
@@ -137,10 +137,10 @@ do
 			local spellID = btn.spellID
 			if MacroFrame and MacroFrame:IsShown() then
 				local spellName = ltl:GetSpellFullName(spellID)
-				ChatEdit_InsertLink(spellName)
+				ChatFrameUtil.InsertLink(spellName)
 			else
 				local spellLink = ltl:GetSpellLink(spellID)
-				ChatEdit_InsertLink(spellLink)
+				ChatFrameUtil.InsertLink(spellLink)
 			end
 		elseif self.selectFunc then
 			self.selectFunc(btn.spellID)

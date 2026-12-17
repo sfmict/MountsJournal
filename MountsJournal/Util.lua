@@ -405,7 +405,7 @@ function util.insertChatLink(...)
 		print(addon..":", NORMAL_FONT_COLOR:WrapTextInColorCode(L["Chat is restricted due to secrets."]))
 		return
 	end
-	local editBox = ChatEdit_GetActiveWindow() or GetCurrentKeyBoardFocus()
+	local editBox = ChatFrameUtil.GetActiveWindow() or GetCurrentKeyBoardFocus()
 	if editBox then
 		editBox:Insert(util.getLink(...))
 		editBox:SetFocus()
