@@ -451,12 +451,13 @@ end
 
 
 do
-	local red = "|cffee2222"
+	local red, abbr = "|cffee2222"
 	local options = {
 		breakpointData = {
 			{
-				breakpoint = -1e9,
+				breakpoint = 1e-9,
 				fractionDivisor = 10,
+				abbreviation = "",
 				abbreviationIsGlobal = false,
 			}
 		}
@@ -464,15 +465,24 @@ do
 
 	if GetLocale() == "enUS" then
 		options.breakpointData[1].significandDivisor = 176 / 3600
-		options.breakpointData[1].abbreviation = " "..L["ABBR_MILE"].."/"..L["ABBR_HOUR"]
+		abbr = " "..L["ABBR_MILE"].."/"..L["ABBR_HOUR"]
 	else
 		options.breakpointData[1].significandDivisor = 100 / (3600 * .9144)
-		options.breakpointData[1].abbreviation = " "..L["ABBR_KILOMETER"].."/"..L["ABBR_HOUR"]
+		abbr = " "..L["ABBR_KILOMETER"].."/"..L["ABBR_HOUR"]
 	end
 
+	local bp = options.breakpointData[1]
+	local factor = 1 / (bp.significandDivisor * bp.fractionDivisor)
+
 	function util.getFormattedSpeed(speed, noThrill)
-		local text = AbbreviateNumbers(speed, options)
-		return noThrill and strconcat(red, text) or text
+		local text
+		-- breakpoints must be > 0 (12.2.0): a speed below it (0, negative while gliding) skips the conversion
+		if not issecretvalue(speed) and speed < bp.breakpoint then
+			text = ("%.1f"):format(speed * factor)
+		else
+			text = AbbreviateNumbers(speed, options)
+		end
+		return strconcat(noThrill and red or "", text, abbr)
 	end
 end
 

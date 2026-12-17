@@ -1,4 +1,4 @@
-## Interface: 120107
+## Interface: 120107, 120200
 ## Title: MountsJournal
 ## Author: sfmict
 ## Version: @project-version@
