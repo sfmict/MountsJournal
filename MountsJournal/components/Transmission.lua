@@ -88,11 +88,11 @@ local CTL = assert(ChatThrottleLib, "Requires ChatThrottleLib")
 local comm = CreateFrame("FRAME")
 comm:SetScript("OnEvent", function(self, event, ...) self[event](self, ...) end)
 comm:RegisterEvent("CHAT_MSG_ADDON")
-comm.pool = {}
+comm.pool, comm.handlers = {}, {}
 
 
 function comm:registerPrefix(prefix, func)
-	self[prefix] = func
+	self.handlers[prefix] = func
 	C_ChatInfo.RegisterAddonMessagePrefix(prefix)
 end
 
@@ -133,13 +133,15 @@ end
 
 
 function comm:CHAT_MSG_ADDON(prefix, message, chattype, sender)
-	if not self[prefix] then return end
+	local handler = self.handlers[prefix]
+	if not handler then return end
+
 	sender = Ambiguate(sender, "none")
 	local control, text = message:match("^([\001-\004])(.*)")
 
 	if control then
 		if control == "\004" then
-			self[prefix](text, chattype, sender)
+			handler(text, chattype, sender)
 			return
 		end
 
@@ -162,11 +164,11 @@ function comm:CHAT_MSG_ADDON(prefix, message, chattype, sender)
 			if t then
 				self.pool[k] = nil
 				t[#t+1] = text
-				self[prefix](tconcat(t, ""), chattype, sender)
+				handler(tconcat(t, ""), chattype, sender)
 			end
 		end
 	else
-		self[prefix](message, chattype, sender)
+		handler(message, chattype, sender)
 	end
 end
 
