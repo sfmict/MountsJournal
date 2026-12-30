@@ -252,7 +252,7 @@ config:SetScript("OnShow", function(self)
 
 		-- editbox
 		self.freeSlotsNum = createNumberBox(self.repairGroup, 1, 999)
-		C_Timer.After(0, function() self.freeSlotsNum:SetPoint("LEFT", self.freeSlots.Text, self.freeSlots.Text:GetWrappedWidth() + 3, 0) end)
+		self.freeSlotsNum:SetPoint("LEFT", self.freeSlots.Text, self.freeSlots.Text:GetWrappedWidth() + 3, 0)
 		util.setCheckboxChild(self.freeSlots, self.freeSlotsNum)
 
 		-- REPAIR MOUNTS COMBOBOX
